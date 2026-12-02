@@ -1,0 +1,18 @@
+{
+  "name": "the-science-quest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "THE SCIENCE QUEST: multiplayer science competition for Al Kifah International Schools (Science Team). Designed & Organized by Dr. Mondher Tarchi.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs",
+    "bank": "node tools/build-bank.mjs",
+    "encrypt": "node tools/encrypt-bank.mjs",
+    "peer": "node tools/peer-server.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "peer": "^1.0.2"
+  },
+  "license": "UNLICENSED"
+}

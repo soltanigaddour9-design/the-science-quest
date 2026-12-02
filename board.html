@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>THE SCIENCE QUEST · Smartboard</title>
+<meta name="theme-color" content="#091527" />
+<link rel="icon" href="assets/img/logo.png" />
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/board.css" />
+<script src="js/lib/peerjs.min.js"></script>
+</head>
+<body data-theme="gold">
+<div class="atmos"></div>
+<canvas class="cosmos"></canvas>
+<div id="viewport">
+  <div id="stage">
+    <div class="art" id="art">
+      <div class="img orbit" data-art="orbit"></div>
+      <div class="img cube" data-art="cube" style="--op:.35"></div>
+      <div class="img waves" data-art="waves" style="--op:.5"></div>
+      <div class="img trophy" data-art="trophy" style="--op:.45"></div>
+      <div class="img smoke" data-art="smoke" style="--op:.35"></div>
+    </div>
+    <div class="rings" aria-hidden="true">
+      <svg viewBox="-500 -500 1000 1000">
+        <g class="r1"><circle r="470" fill="none" stroke="rgba(243,200,115,.18)" stroke-width="1.2" stroke-dasharray="2 10"/><circle r="470" fill="none" stroke="rgba(243,200,115,.35)" stroke-width="2" stroke-dasharray="120 900"/><circle cx="470" cy="0" r="6" fill="#f3c873"/></g>
+        <g class="r2"><ellipse rx="430" ry="160" fill="none" stroke="rgba(114,222,214,.18)" stroke-width="1.5" transform="rotate(-18)"/><circle cx="-410" cy="120" r="5" fill="#72ded6"/></g>
+        <g class="r3"><circle r="330" fill="none" stroke="rgba(182,198,214,.10)" stroke-width="1"/><circle r="330" fill="none" stroke="rgba(243,200,115,.25)" stroke-width="1.5" stroke-dasharray="40 60"/></g>
+      </svg>
+    </div>
+    <div class="floor" aria-hidden="true"></div>
+    <header class="topbar">
+      <img class="logo" src="assets/img/logo.png" alt="Al Kifah logo" />
+      <div class="school"><b>AL KIFAH INTERNATIONAL SCHOOLS</b><span>SCIENCE TEAM</span></div>
+      <div class="mid"><span class="mark gold-sheen">THE SCIENCE QUEST</span></div>
+      <div class="right"><span class="stage-label" id="stageLabel">SMARTBOARD</span><span class="room hidden" id="roomChip"></span></div>
+    </header>
+    <main id="scene"></main>
+    <div id="overlay"></div>
+    <footer class="botbar">
+      <span class="credit">Designed &amp; Organized by <b>Dr. Mondher Tarchi</b></span>
+      <span class="status" id="status"></span>
+      <span class="sq">THE SCIENCE QUEST</span>
+    </footer>
+  </div>
+</div>
+<canvas class="confetti"></canvas>
+<script type="module" src="js/board.js"></script>
+</body>
+</html>

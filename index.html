@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>THE SCIENCE QUEST · Al Kifah International Schools</title>
+<meta name="description" content="THE SCIENCE QUEST: an intergrade science competition for Grades 9–12 by the Al Kifah International Schools Science Team. Designed & Organized by Dr. Mondher Tarchi." />
+<meta name="theme-color" content="#091527" />
+<meta property="og:title" content="THE SCIENCE QUEST" />
+<meta property="og:description" content="Seven teams. Three rounds. One trophy. Al Kifah International Schools · Science Team." />
+<meta property="og:image" content="assets/img/stage-orbit.jpg" />
+<link rel="icon" href="assets/img/logo.png" />
+<link rel="preload" href="assets/fonts/open-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/home.css" />
+</head>
+<body data-theme="gold">
+<div class="atmos"></div>
+<canvas class="cosmos"></canvas>
+<div class="cursor-glow" id="glow"></div>
+
+<nav class="nav" id="nav">
+  <img src="assets/img/logo.png" alt="Al Kifah logo" />
+  <div class="id"><b>AL KIFAH INTERNATIONAL SCHOOLS</b><span>SCIENCE TEAM</span></div>
+  <div class="links"><a href="#journey">Journey</a><a href="#rounds">Rounds</a><a href="#teams">Teams</a><a href="#lab">Warm-up Lab</a><a class="btn btn-gold" href="#arena">Enter the Arena</a></div>
+</nav>
+
+<div class="wrap">
+  <header class="hero" id="top">
+    <div class="armillary" aria-hidden="true"></div>
+    <div class="orb-rings" aria-hidden="true"><svg viewBox="-300 -300 600 600">
+      <g class="a"><circle r="280" fill="none" stroke="rgba(243,200,115,.25)" stroke-dasharray="2 9"/><circle r="280" fill="none" stroke="rgba(243,200,115,.55)" stroke-width="2" stroke-dasharray="90 1700"/><circle cx="280" r="6" fill="#f3c873"><animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite"/></circle></g>
+      <g class="b"><ellipse rx="270" ry="96" fill="none" stroke="rgba(114,222,214,.35)" transform="rotate(-22)"/><circle cx="-250" cy="96" r="5" fill="#72ded6"/></g>
+      <g class="c"><ellipse rx="210" ry="210" fill="none" stroke="rgba(167,139,250,.25)" stroke-dasharray="30 18"/></g></svg></div>
+    <div class="hud-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="scanline"></div></div>
+    <div class="hero-inner">
+      <div class="eyebrow">Intergrade science competition · Grades 9–12</div>
+      <h1><span class="l1 scramble" data-text="THE SCIENCE">THE SCIENCE</span><span class="l2 gold-sheen">QUEST</span></h1>
+      <div class="tagline" id="tagline"></div>
+      <p class="sub">Seven teams. Three rounds. One golden trophy. Spin the Science Wheel, crack the Mystery Boxes and survive the Final Battle.</p>
+      <div class="cta"><a class="btn btn-gold magnetic" href="#arena">Enter the Arena →</a><a class="btn magnetic" href="#lab">Train in the Warm-up Lab</a></div>
+      <div class="stats"><div><b data-count="7">0</b><span>Teams</span></div><div><b data-count="3">0</b><span>Rounds</span></div><div><b data-count="105">0</b><span>Challenges</span></div><div><b data-count="190">0</b><span>Minutes</span></div></div>
+    </div>
+    <div class="scroll-hint"><i></i>SCROLL</div>
+  </header>
+
+  <div class="marquee"><div class="track" id="mq1"></div></div>
+
+  <section class="sec" id="journey"><div class="container">
+    <div class="sec-head reveal"><div class="eyebrow">The journey</div><h2>Seven stages.<br><span class="gold">One champion.</span></h2><p>A 190-minute television-style show where every grade has the same chance. No speed bonus, no negative marking. Just science.</p></div>
+    <div class="journey" id="journeyList"></div>
+  </div></section>
+
+  <section class="sec" id="rounds"><div class="container">
+    <div class="sec-head reveal"><div class="eyebrow">The rounds</div><h2>Built like a<br><span class="gold">game show</span></h2></div>
+    <div class="rounds">
+      <article class="glass round-card reveal" style="--rc:#38bdf8"><div class="bgimg" style="background-image:url(assets/img/stage-waves.jpg);opacity:.12"></div>
+        <div><div class="rc-no">ROUND 01 · 60 MIN</div><h3>Science<br>Wheel</h3><p>The teacher spins. The wheel lands on Biology, Chemistry, Physics, Earth &amp; Space, Environment or General Science. Five questions per team, 60 seconds each. The top four advance.</p>
+        <div class="pills"><span class="pill">35 questions</span><span class="pill">60 s</span><span class="pill">10 pts</span><span class="pill">Double Points ×2</span></div></div>
+        <div class="rc-visual"><div class="mini-pointer"></div><div class="mini-wheel"></div></div></article>
+      <article class="glass round-card reveal" style="--rc:#a78bfa"><div class="bgimg" style="background-image:url(assets/img/stage-cube.jpg)"></div>
+        <div><div class="rc-no">ROUND 02 · 60 MIN</div><h3>Mystery<br>Box</h3><p>Twenty-four numbered vaults. Your team chooses one on your phone; it opens to reveal a hidden scientific challenge. 90 seconds, 20 points. Only two teams survive.</p>
+        <div class="pills"><span class="pill">24 vaults</span><span class="pill">90 s</span><span class="pill">20 pts</span><span class="pill">Top 2 advance</span></div></div>
+        <div class="rc-visual"><div class="mini-vaults" id="vaults"></div></div></article>
+      <article class="glass round-card reveal" style="--rc:#fb7185"><div class="bgimg" style="background-image:url(assets/img/stage-waves.jpg)"></div>
+        <div><div class="rc-no">ROUND 03 · 40 MIN</div><h3>Final<br>Battle</h3><p>Two finalists. The same questions at the same time. Quick Fire, the Visual Challenge with real scientific evidence, and finally the Ultimate Question.</p>
+        <div class="pills"><span class="pill">Quick Fire 30 s</span><span class="pill">Visual 120 s</span><span class="pill">Ultimate 180 s</span></div></div>
+        <div class="rc-visual"><div class="mini-vs"><span class="b">BLUE</span><span class="vs gold">VS</span><span class="r">RED</span></div></div></article>
+      <article class="glass round-card reveal" style="--rc:#f3c873"><div class="bgimg" style="background-image:url(assets/img/trophy-smoke.jpg)"></div>
+        <div><div class="rc-no">AWARDS CEREMONY</div><h3>The golden<br>trophy</h3><p>Spotlights, drumroll, confetti. One grade’s name goes up in gold. Every team receives a certificate.</p><div class="pills"><span class="pill">Champion</span><span class="pill">Finalist</span><span class="pill">Certificates</span></div></div>
+        <div class="rc-visual"><div class="trophy-float"></div></div></article>
+    </div>
+  </div></section>
+
+  <div class="marquee rev"><div class="track" id="mq2"></div></div>
+
+  <section class="sec" id="teams"><div class="container">
+    <div class="sec-head reveal"><div class="eyebrow">The contenders</div><h2>Seven grades.<br><span class="gold">Who takes it?</span></h2><p>Each team plays with one phone. Discuss, decide, lock. Your answer is final the moment you press LOCK.</p></div>
+    <div class="teams-grid" id="teamGrid"></div>
+  </div></section>
+
+  <section class="sec" id="models"><div class="container">
+    <div class="sec-head reveal"><div class="eyebrow">The lab is alive</div><h2>Science in<br><span class="gold">motion</span></h2><p>Classic science-fair models, rebuilt in code. Watch them long enough and you will start asking why.</p></div>
+    <div class="lab-grid">
+      <div class="glass model reveal"><div class="stagebox"><div class="cradle"><div class="bar"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div></div></div><h4>Newton’s Cradle</h4><p>Momentum and energy pass through the middle balls almost perfectly. Why does only ONE ball fly out the other side?</p></div>
+      <div class="glass model reveal" style="--d:.1s"><div class="stagebox"><div class="sun"></div><div class="orbit-e"><div class="earth"><div class="moon-orbit"><div class="moon"></div></div></div></div></div><h4>Solar &amp; Lunar Eclipse</h4><p>The Sun is about 400 times wider than the Moon and about 400 times farther away. That coincidence is why the Moon can cover it so perfectly.</p></div>
+      <div class="glass model reveal" style="--d:.2s"><div class="stagebox"><svg class="wc" viewBox="0 0 300 220"><circle cx="40" cy="40" r="20" fill="#fbbf24" style="filter:drop-shadow(0 0 12px #fbbf24)"/><g class="cloud"><ellipse cx="200" cy="50" rx="46" ry="20" fill="#e2e8f0"/><ellipse cx="175" cy="45" rx="26" ry="18" fill="#f1f5f9"/><ellipse cx="225" cy="44" rx="24" ry="16" fill="#f1f5f9"/></g><g fill="#7dd3fc"><rect class="drop" x="180" y="75" width="3" height="10" rx="1.5"/><rect class="drop" x="196" y="78" width="3" height="10" rx="1.5" style="animation-delay:.3s"/><rect class="drop" x="212" y="74" width="3" height="10" rx="1.5" style="animation-delay:.6s"/><rect class="drop" x="226" y="80" width="3" height="10" rx="1.5" style="animation-delay:.9s"/></g><path d="M0 180 Q75 168 150 180 T300 178 V220 H0Z" fill="#0ea5e9" opacity=".7"/><path d="M200 150 L250 110 L300 150 Z" fill="#14532d"/><path class="vap" d="M60 170 C 70 140, 50 120, 70 95" stroke="#72ded6" stroke-width="3" fill="none"/><path class="vap" d="M95 172 C 105 140, 85 120, 105 95" stroke="#72ded6" stroke-width="3" fill="none"/><text x="58" y="88" fill="#b6c6d6" font-size="11">evaporation</text><text x="160" y="22" fill="#b6c6d6" font-size="11">condensation</text><text x="236" y="104" fill="#b6c6d6" font-size="11">rain</text></svg></div><h4>The Water Cycle</h4><p>Powered by the Sun: evaporation, condensation, precipitation and collection. The water you drink today may once have fallen as rain on dinosaurs.</p></div>
+      <div class="glass model reveal" style="--d:.3s"><div class="stagebox"><div class="dna" id="dna"></div></div><h4>The Double Helix</h4><p>Two strands, four bases, about three billion base pairs in almost every one of your cells. Unwound, the DNA in one cell is about two metres long.</p></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="lab"><div class="container">
+    <div class="sec-head reveal"><div class="eyebrow">Warm-up Lab</div><h2>Train like a<br><span class="gold">finalist</span></h2><p>Twelve practice challenges. Separate from the real competition, so play as much as you like. Build a streak, earn XP, climb the ranks.</p></div>
+    <div class="game reveal">
+      <div class="glass hud gcard" id="gcard"></div>
+      <aside class="glass gside" id="gside"></aside>
+    </div>
+  </div></section>
+
+  <section class="sec" id="arena"><div class="container">
+    <div class="sec-head reveal"><div class="eyebrow">Enter the arena</div><h2>Choose your<br><span class="gold">portal</span></h2></div>
+    <div class="portals">
+      <div class="portal glass reveal" style="--pc:#72ded6"><span class="tag">STUDENTS</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>Join your team</h3><p>Scan the QR on the smartboard, or type the 5-letter room code.</p><form class="joinbox" id="joinForm"><input id="joinRoom" maxlength="5" placeholder="ROOM" aria-label="Room code" /><button class="btn btn-aqua">Join</button></form></div>
+      <a class="portal glass reveal" href="board.html" style="--pc:#f3c873;--d:.1s"><span class="tag">SMARTBOARD</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Host on the smartboard</h3><p>The big screen runs the competition: timers, answers and scores. Teacher passphrase needed.</p><span class="go">OPEN SMARTBOARD →</span></a>
+      <a class="portal glass reveal" href="teacher.html" style="--pc:#fb923c;--d:.2s"><span class="tag">TEACHER</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M15.5 13.5l2 2 3.5-4"/></svg><h3>Teacher dashboard</h3><p>Start, spin, pause, emergency questions and sound. Everything else runs itself.</p><span class="go">OPEN DASHBOARD →</span></a>
+      <a class="portal glass reveal" href="teacher.html#demo" style="--pc:#a78bfa;--d:.3s"><span class="tag">2-PHONE DEMO</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4.5v15l12-7.5z"/></svg><h3>Two-phone demo</h3><p>Test all three rounds with only two phones. Six teams are simulated, timers are shortened.</p><span class="go">START A DEMO →</span></a>
+    </div>
+  </div></section>
+
+  <footer class="site"><div class="container in">
+    <div style="display:flex;gap:14px;align-items:center"><img src="assets/img/logo.png" alt="Al Kifah logo" /><div><b style="letter-spacing:.06em">AL KIFAH INTERNATIONAL SCHOOLS</b><div style="color:var(--aqua);letter-spacing:.4em;font-size:12px;font-weight:700">SCIENCE TEAM</div></div></div>
+    <div class="credit">Designed &amp; Organized by <b>Dr. Mondher Tarchi</b></div>
+    <div class="gold-sheen brand" style="font-weight:800;letter-spacing:.14em">THE SCIENCE QUEST</div>
+  </div></footer>
+</div>
+<canvas class="confetti"></canvas>
+<script type="module" src="js/home.js"></script>
+</body>
+</html>

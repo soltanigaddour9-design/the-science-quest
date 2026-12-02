@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>THE SCIENCE QUEST · Question bank tools</title>
+<link rel="icon" href="assets/img/logo.png" />
+<link rel="stylesheet" href="css/core.css" />
+<style>
+  body { background: #0b1424; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px; display: grid; gap: 16px; position: relative; z-index: 2; }
+  .panel { padding: 18px; display: grid; gap: 12px; }
+  .field { width: 100%; padding: 13px; font-size: 17px; border-radius: 12px; background: rgba(5, 12, 24, .7); border: 1px solid rgba(182, 198, 214, .3); color: var(--ivory); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .muted { color: var(--slate); font-size: 14px; line-height: 1.5; }
+  .key { background: #fff; color: #0b1a30; border-radius: 10px; padding: 22px; font-size: 13.5px; }
+  .key h1 { font-family: var(--f-brand); margin: 0; font-size: 24px; }
+  .key h2 { border-bottom: 2px solid #c9a24f; padding-bottom: 4px; margin: 26px 0 8px; font-size: 18px; }
+  .q { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 14px; margin: 10px 0; break-inside: avoid; }
+  .q .meta { font-size: 11px; color: #6b7280; letter-spacing: .05em; text-transform: uppercase; display: flex; gap: 10px; flex-wrap: wrap; }
+  .q .p { font-weight: 600; margin: 6px 0; }
+  .q ol { margin: 4px 0 4px 18px; padding: 0; } .q li.ok { color: #15803d; font-weight: 700; }
+  .q .ans { color: #15803d; font-weight: 700; } .q .ex { color: #374151; margin-top: 4px; }
+  .q .fig { max-width: 420px; background: #0d1f39; border-radius: 8px; padding: 4px; margin: 6px 0; }
+  .q .fig svg { width: 100%; height: auto; display: block; }
+  @media print { body { background: #fff; } .noprint, .atmos { display: none !important; } .wrap { padding: 0; max-width: none; } .key { padding: 0; border-radius: 0; } }
+</style>
+</head>
+<body>
+<div class="atmos noprint"></div>
+<div class="wrap">
+  <div class="glass panel noprint">
+    <div class="row"><img src="assets/img/logo.png" alt="" style="height:44px" /><b class="gold" style="font-size:20px">Question bank tools</b><a class="btn" href="index.html" style="margin-left:auto">Home</a></div>
+    <p class="muted">Organizer only. The website stores the questions encrypted, so students cannot read them before the competition. Your passphrase unlocks them on this device only.</p>
+    <input class="field" id="pass" type="password" placeholder="Teacher passphrase" autocomplete="off" />
+    <div class="row"><button class="btn btn-gold" id="unlock">Unlock and show answer key</button><span class="muted">or load an edited <b>questions.json</b>:</span><input type="file" id="file" accept=".json,application/json" /></div>
+    <div id="msg" class="muted"></div>
+  </div>
+  <div class="glass panel noprint hidden" id="tools">
+    <b>Re-encrypt (change passphrase or publish edited questions)</b>
+    <p class="muted">Choose a new passphrase, download the new <b>bank.enc.json</b>, then replace <b>data/bank.enc.json</b> in your GitHub repository (Add file → Upload files). The site updates within a minute or two.</p>
+    <div class="row"><input class="field" id="newpass" placeholder="New passphrase (at least 10 characters)" style="max-width:360px" /><button class="btn btn-aqua" id="enc">Download encrypted bank</button><button class="btn" id="plain">Download editable questions.json</button><button class="btn btn-gold" id="print">Print / save answer key as PDF</button></div>
+  </div>
+  <div class="key hidden" id="key"></div>
+</div>
+<script type="module">
+import { decryptJSON, encryptJSON } from './js/engine/crypto.js';
+import { CAT, checkAnswer, answerText } from './js/engine/engine.js';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let bank = null;
+try { $('#pass').value = localStorage.getItem('sq:pass') || ''; } catch {}
+function validate(b) {
+  const qs = b.questions || [];
+  const problems = [];
+  const ids = new Set();
+  qs.forEach((q) => { if (ids.has(q.id)) problems.push('duplicate id ' + q.id); ids.add(q.id); if (!checkAnswer(q, q.answer)) problems.push('answer does not validate for ' + q.id); if (!q.explain) problems.push('missing explanation ' + q.id); });
+  const pools = (p) => qs.filter((q) => q.pool === p).length;
+  if (pools('R1') !== 35) problems.push('Round 1 needs 35 questions (has ' + pools('R1') + ')');
+  if (pools('R2') !== 24) problems.push('Round 2 needs 24 questions (has ' + pools('R2') + ')');
+  if (pools('R3A') < 10 || pools('R3B') < 5 || pools('R3C') < 1) problems.push('Final needs 10 + 5 + 1 questions');
+  if (pools('RES') < 1) problems.push('No reserve questions');
+  return problems;
+}
+function show() {
+  const problems = validate(bank);
+  $('#msg').innerHTML = problems.length ? `<b style="color:var(--coral)">Check before using:</b> ${problems.map(esc).join(' · ')}` : `<b style="color:var(--mint)">✓ ${bank.questions.length} questions unlocked and validated.</b>`;
+  $('#tools').classList.remove('hidden');
+  const groups = [['R1', 'Round 1 · Science Wheel (60 s · 10 points)'], ['R2', 'Round 2 · Mystery Box (90 s · 20 points)'], ['R3A', 'Final Battle · Stage A Quick Fire (30 s · 10 points)'], ['R3B', 'Final Battle · Stage B Visual Challenge (120 s · 20 points)'], ['R3C', 'Final Battle · Stage C Ultimate Question (180 s · 30 points)'], ['RES', 'Reserve bank · emergencies and sudden death']];
+  let n = 0;
+  $('#key').innerHTML = `<h1>THE SCIENCE QUEST · Question bank and answer key</h1><div>AL KIFAH INTERNATIONAL SCHOOLS · SCIENCE TEAM · Designed &amp; Organized by Dr. Mondher Tarchi</div><p style="color:#b91c1c"><b>CONFIDENTIAL:</b> do not share with students before the competition.</p>` +
+    groups.map(([p, title]) => `<h2>${title}</h2>` + bank.questions.filter((q) => q.pool === p).map((q) => {
+      n++;
+      const opts = q.options ? `<ol type="A">${q.options.map((o, i) => `<li class="${i === q.answer ? 'ok' : ''}">${esc(o)}</li>`).join('')}</ol>` : '';
+      const just = q.justifications ? `<div>Statement: “${esc(q.statement)}”</div><ol type="A">${q.justifications.map((o, i) => `<li class="${i === q.answer.j ? 'ok' : ''}">${esc(o)}</li>`).join('')}</ol>` : '';
+      const match = q.left ? `<div>${q.left.map((l, i) => `${esc(l)} → <b>${esc(q.right[q.answer[i]])}</b>`).join('<br>')}</div>` : '';
+      return `<div class="q"><div class="meta"><b>#${n} · ${q.id}</b><span>${esc(CAT[q.cat].name)}</span><span>${esc(q.format)}</span><span>difficulty ${q.tier}</span></div>
+        <div class="p">${esc(q.prompt)}</div>${q.sentence ? `<div>${esc(q.sentence)}</div>` : ''}${q.clues ? `<ol>${q.clues.map((c) => `<li>${esc(c)}</li>`).join('')}</ol>` : ''}${q.info ? `<div><i>Given: ${esc(q.info)}</i></div>` : ''}
+        ${q.figure ? `<div class="fig">${q.figure}</div>` : ''}${q.type === 'match' ? '' : opts}${just}${match}
+        <div class="ans">Answer: ${esc(answerText(q, q.answer))}${q.type === 'numeric' ? ` (accepted ± ${q.tol}${q.unit ? ' ' + esc(q.unit) : ''})` : ''}</div><div class="ex">${esc(q.explain)}</div></div>`;
+    }).join('')).join('');
+  $('#key').classList.remove('hidden');
+}
+$('#unlock').onclick = async () => {
+  $('#msg').textContent = 'Unlocking…';
+  try {
+    const enc = await (await fetch('data/bank.enc.json', { cache: 'no-cache' })).json();
+    bank = await decryptJSON(enc, $('#pass').value);
+    try { localStorage.setItem('sq:pass', $('#pass').value.trim()); } catch {}
+    show();
+  } catch (e) { $('#msg').innerHTML = `<b style="color:var(--coral)">${esc(e.message)}</b>`; }
+};
+$('#file').onchange = async (e) => {
+  try { bank = JSON.parse(await e.target.files[0].text()); if (!bank.questions) throw new Error('This file has no "questions" list.'); show(); }
+  catch (err) { $('#msg').innerHTML = `<b style="color:var(--coral)">${esc(err.message)}</b>`; }
+};
+const dl = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; a.click(); };
+$('#enc').onclick = async () => {
+  const np = $('#newpass').value.trim();
+  if (np.replace(/[^A-Za-z0-9]/g, '').length < 10) return ($('#msg').innerHTML = '<b style="color:var(--coral)">Use a passphrase with at least 10 letters or digits.</b>');
+  if (validate(bank).length && !confirm('The bank has problems listed above. Encrypt anyway?')) return;
+  dl('bank.enc.json', JSON.stringify(await encryptJSON(bank, np)));
+  $('#msg').innerHTML = '<b style="color:var(--mint)">Downloaded bank.enc.json.</b> Upload it to data/bank.enc.json in your repository. Passphrases ignore spaces, dashes and upper/lower case.';
+};
+$('#plain').onclick = () => dl('questions.json', JSON.stringify(bank, null, 1));
+$('#print').onclick = () => print();
+</script>
+</body>
+</html>

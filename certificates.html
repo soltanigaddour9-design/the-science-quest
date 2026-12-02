@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>THE SCIENCE QUEST · Certificates & Report</title>
+<link rel="icon" href="assets/img/logo.png" />
+<link rel="stylesheet" href="css/core.css" />
+<style>
+  body { background: #0b1424; color: var(--ivory); }
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 12px 16px; background: rgba(5, 12, 24, .92); border-bottom: 1px solid rgba(243, 200, 115, .2); backdrop-filter: blur(10px); }
+  .bar img { height: 34px; }
+  .bar .btn { padding: .6em 1em; font-size: 14px; }
+  .tabs { display: flex; gap: 6px; margin-left: auto; }
+  .tabs button.on { border-color: var(--brass); color: var(--brass); }
+  .page { padding: 20px; display: grid; gap: 24px; justify-items: center; }
+  /* certificate (A4 landscape) */
+  .cert { width: 297mm; height: 210mm; position: relative; background: #fbf8f0; color: #0b1a30; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); font-family: var(--f-ui); }
+  .cert .frame { position: absolute; inset: 9mm; border: 2.2mm solid #c9a24f; outline: .6mm solid #c9a24f; outline-offset: 2.4mm; }
+  .cert .frame::before { content: ''; position: absolute; inset: 4mm; border: .4mm solid rgba(201, 162, 79, .6); }
+  .cert .corner { position: absolute; width: 26mm; height: 26mm; border: 1.2mm solid #0b1a30; }
+  .cert .c1 { left: 15mm; top: 15mm; border-right: 0; border-bottom: 0; } .cert .c2 { right: 15mm; top: 15mm; border-left: 0; border-bottom: 0; } .cert .c3 { left: 15mm; bottom: 15mm; border-right: 0; border-top: 0; } .cert .c4 { right: 15mm; bottom: 15mm; border-left: 0; border-top: 0; }
+  .cert .inner { position: absolute; inset: 22mm 30mm; display: grid; justify-items: center; text-align: center; align-content: start; gap: 2.4mm; }
+  .cert .logo { height: 30mm; }
+  .cert .school { font-size: 12pt; font-weight: 700; letter-spacing: .12em; }
+  .cert .dept { font-size: 9pt; letter-spacing: .5em; color: #0e7c75; font-weight: 700; }
+  .cert .title { font-family: var(--f-brand); font-size: 34pt; font-weight: 900; letter-spacing: .06em; margin-top: 4mm; background: linear-gradient(176deg, #8a6420, #c9a24f 45%, #6d4c12 70%, #b88a3a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cert .kind { font-size: 15pt; letter-spacing: .34em; font-weight: 800; color: #0b1a30; }
+  .cert .to { font-size: 11pt; color: #4b5563; margin-top: 3mm; font-style: italic; }
+  .cert .who { font-size: 42pt; font-weight: 800; font-stretch: 78%; line-height: 1; color: #0b1a30; border-bottom: .5mm solid #c9a24f; padding: 0 12mm 2mm; }
+  .cert .for { font-size: 12pt; color: #374151; max-width: 190mm; line-height: 1.5; }
+  .cert .place { position: absolute; right: 34mm; top: 30mm; width: 34mm; height: 34mm; border-radius: 50%; display: grid; place-items: center; text-align: center; font-weight: 900; color: #fff; background: radial-gradient(circle at 35% 30%, #f6d68a, #c9a24f 55%, #8a6420); box-shadow: 0 2mm 5mm rgba(0, 0, 0, .25); font-size: 8pt; letter-spacing: .1em; line-height: 1.1; }
+  .cert .place b { display: block; font-size: 22pt; font-family: var(--f-num); }
+  .cert .sigs { position: absolute; left: 40mm; right: 40mm; bottom: 26mm; display: flex; justify-content: space-between; }
+  .cert .sig { width: 70mm; text-align: center; font-size: 10pt; color: #374151; }
+  .cert .sig i { display: block; border-top: .4mm solid #0b1a30; margin-bottom: 2mm; }
+  .cert .sig b { color: #0b1a30; }
+  .cert .date { position: absolute; left: 0; right: 0; bottom: 19mm; text-align: center; font-size: 9pt; color: #6b7280; letter-spacing: .1em; }
+  /* report */
+  .report { width: min(1000px, 96vw); background: #fff; color: #0b1a30; padding: 28px 34px; border-radius: 10px; font-size: 13px; }
+  .report h1 { font-family: var(--f-brand); margin: 0; font-size: 26px; }
+  .report h2 { font-size: 17px; border-bottom: 2px solid #c9a24f; padding-bottom: 4px; margin: 26px 0 10px; }
+  .report table { width: 100%; border-collapse: collapse; }
+  .report th, .report td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  .report th { background: #f3f4f6; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .report .ok { color: #15803d; font-weight: 700; } .report .no { color: #b91c1c; font-weight: 700; }
+  .report .head { display: flex; gap: 16px; align-items: center; }
+  .report .head img { height: 64px; }
+  .report .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .report .kpis div { border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; }
+  .report .kpis b { display: block; font-size: 22px; font-family: var(--f-num); color: #8a6420; }
+  /* team cards */
+  .cards { width: 210mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; background: #fff; padding: 10mm; }
+  .tcardp { border: .6mm dashed #9ca3af; border-radius: 4mm; padding: 6mm; display: grid; grid-template-columns: 1fr 38mm; gap: 4mm; align-items: center; color: #0b1a30; break-inside: avoid; }
+  .tcardp h3 { margin: 0; font-size: 20pt; font-stretch: 80%; }
+  .tcardp .code { font-family: var(--f-num); font-size: 22pt; font-weight: 800; letter-spacing: .2em; color: #8a6420; }
+  .tcardp small { color: #4b5563; }
+  .tcardp svg { width: 38mm; height: 38mm; }
+  .empty { padding: 60px 20px; text-align: center; color: var(--slate); }
+  @media print {
+    @page { size: A4 landscape; margin: 0; }
+    body { background: #fff; }
+    .bar, .noprint { display: none !important; }
+    .page { padding: 0; gap: 0; display: block; }
+    .cert { box-shadow: none; page-break-after: always; break-after: page; }
+    .report { width: auto; padding: 12mm; border-radius: 0; }
+    body.portrait-print .report, body.portrait-print .cards { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="bar"><img src="assets/img/logo.png" alt="" /><b class="gold">THE SCIENCE QUEST</b>
+  <div class="tabs" id="tabs"><button class="btn on" data-tab="certs">Certificates</button><button class="btn" data-tab="report">Report</button></div>
+  <button class="btn btn-gold" id="print">Print / Save PDF</button><button class="btn" id="csv">Download CSV</button><button class="btn" id="json">Download data</button></div>
+<div class="page" id="page"></div>
+<script type="module">
+import { TEAM, CAT, TEAMS } from './js/engine/engine.js';
+import { qrSvg, esc } from './js/ui/common.js';
+const params = new URLSearchParams(location.search);
+const $ = (s) => document.querySelector(s);
+const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
+const tn = (id) => (TEAM[id] ? TEAM[id].name : id);
+const ordinal = (n) => n + (['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || 'th');
+
+if (params.has('cards')) {
+  const c = read('sq:cards');
+  document.querySelector('.bar').innerHTML = `<img src="assets/img/logo.png" alt="" /><b class="gold">Team access cards</b><button class="btn btn-gold" id="print" style="margin-left:auto">Print</button>`;
+  document.body.classList.add('portrait-print');
+  const st = document.createElement('style'); st.textContent = '@media print { @page { size: A4 portrait; margin: 0; } }'; document.head.append(st);
+  $('#page').innerHTML = c ? `<div class="cards">${TEAMS.map((t) => { const u = new URL(c.base); u.searchParams.set('room', c.room); u.searchParams.set('team', t.id); u.searchParams.set('code', c.codes[t.id]); return `<div class="tcardp"><div><small>THE SCIENCE QUEST · ROOM ${c.room}</small><h3 style="color:${t.color}">${t.name}</h3><small>Private team code</small><div class="code">${c.codes[t.id]}</div><small>Scan to join instantly. Keep this card secret.</small></div>${qrSvg(u.href)}</div>`; }).join('')}</div>` : '<div class="empty">Open this page from the teacher dashboard.</div>';
+  $('#print').onclick = () => print();
+} else {
+  const R = read('sq:report');
+  if (!R) { $('#page').innerHTML = '<div class="empty">No competition report on this device yet. Open it from the teacher dashboard at the end of the competition.</div>'; }
+  else init(R);
+}
+
+function certKind(s, R) {
+  if (s.team === R.winner) return ['CHAMPIONS', 'for winning the Final Battle of THE SCIENCE QUEST, the intergrade science competition of the Al Kifah International Schools Science Team.'];
+  if (s.round === 3) return ['FINALISTS', 'for reaching the Final Battle of THE SCIENCE QUEST and competing with outstanding scientific reasoning.'];
+  if (s.round === 2) return ['MYSTERY BOX SEMI-FINALISTS', 'for qualifying for Round 2 of THE SCIENCE QUEST and showing excellent scientific knowledge.'];
+  return ['CERTIFICATE OF PARTICIPATION', 'for taking part in THE SCIENCE QUEST, the intergrade science competition, with curiosity, teamwork and fair play.'];
+}
+
+function init(R) {
+  const date = new Date(R.endedAt || Date.now()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const certs = () => R.standings.map((s) => {
+    const [kind, why] = certKind(s, R);
+    return `<div class="cert"><div class="frame"></div><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+      <div class="place">PLACE<b>${s.place}</b>${ordinal(s.place).toUpperCase()}</div>
+      <div class="inner"><img class="logo" src="assets/img/logo.png" alt="" /><div class="school">AL KIFAH INTERNATIONAL SCHOOLS</div><div class="dept">SCIENCE TEAM</div>
+        <div class="title">THE SCIENCE QUEST</div><div class="kind">${kind}</div><div class="to">This certificate is proudly presented to</div><div class="who">${esc(tn(s.team))}</div><div class="for">${why}</div></div>
+      <div class="sigs"><div class="sig"><i></i><b>Dr. Mondher Tarchi</b><br>Organizer</div><div class="sig"><i></i><b>Science Team</b><br>Al Kifah International Schools</div></div>
+      <div class="date">${date.toUpperCase()} · DESIGNED &amp; ORGANIZED BY DR. MONDHER TARCHI</div></div>`;
+  }).join('');
+  const report = () => {
+    const H = R.history.filter((h) => !h.cancelled);
+    const byTeam = {};
+    TEAMS.forEach((t) => (byTeam[t.id] = { asked: 0, ok: 0, cats: {} }));
+    H.forEach((h) => h.teams.forEach((t) => { const b = byTeam[t]; b.asked++; const ok = h.results[t] && h.results[t].correct; if (ok) b.ok++; const c = (b.cats[h.cat] = b.cats[h.cat] || [0, 0]); c[1]++; if (ok) c[0]++; }));
+    const total = H.reduce((a, h) => a + h.teams.length, 0), right = H.reduce((a, h) => a + h.teams.filter((t) => h.results[t] && h.results[t].correct).length, 0);
+    const roundTable = (r) => R.scores[r] && Object.keys(R.scores[r]).length ? `<h2>Round ${r} scores</h2><table><tr><th>Team</th><th>Points</th><th>Qualified</th></tr>${Object.entries(R.scores[r]).sort((a, b) => b[1] - a[1]).map(([t, s]) => `<tr><td>${tn(t)}</td><td>${s}</td><td>${(R.qualified[r] || []).includes(t) ? 'Yes' : r === 3 ? (R.winner === t ? 'Champion' : '') : 'No'}</td></tr>`).join('')}</table>` : '';
+    return `<div class="report"><div class="head"><img src="assets/img/logo.png" alt="" /><div><h1>THE SCIENCE QUEST · Performance report</h1><div>AL KIFAH INTERNATIONAL SCHOOLS · SCIENCE TEAM · ${date} · Room ${R.room}${R.mode === 'demo' ? ' · DEMO RUN' : ''}</div><div style="color:#6b7280">Designed &amp; Organized by Dr. Mondher Tarchi</div></div></div>
+      <h2>Summary</h2><div class="kpis"><div>Champion<b>${R.winner ? tn(R.winner) : '—'}</b></div><div>Questions played<b>${H.length}</b></div><div>Answers marked<b>${total}</b></div><div>Overall accuracy<b>${total ? Math.round((right / total) * 100) : 0}%</b></div></div>
+      ${R.endedEarly ? '<p><b>Note:</b> the organizer ended the competition before the awards.</p>' : ''}
+      <h2>Final standings</h2><table><tr><th>Place</th><th>Team</th><th>Reached</th><th>Questions</th><th>Correct</th><th>Accuracy</th></tr>${R.standings.map((s) => { const b = byTeam[s.team]; return `<tr><td>${s.place}</td><td>${tn(s.team)}</td><td>${s.round === 3 ? 'Final Battle' : s.round === 2 ? 'Round 2' : 'Round 1'}</td><td>${b.asked}</td><td>${b.ok}</td><td>${b.asked ? Math.round((b.ok / b.asked) * 100) : 0}%</td></tr>`; }).join('')}</table>
+      ${[1, 2, 3].map(roundTable).join('')}
+      <h2>Accuracy by category</h2><table><tr><th>Team</th>${Object.values(CAT).map((c) => `<th>${c.short}</th>`).join('')}</tr>${TEAMS.map((t) => `<tr><td>${t.name}</td>${Object.keys(CAT).map((c) => { const x = byTeam[t.id].cats[c]; return `<td>${x ? `${x[0]}/${x[1]}` : '—'}</td>`; }).join('')}</tr>`).join('')}</table>
+      <h2>Question log</h2><table><tr><th>#</th><th>Round</th><th>Category</th><th>Format</th><th>Question</th><th>Correct answer</th><th>Team results</th></tr>${R.history.map((h, i) => `<tr style="${h.cancelled ? 'opacity:.5;text-decoration:line-through' : ''}"><td>${i + 1}</td><td>${h.kind === 'tb' ? 'Sudden death' : h.round === 3 ? `3${h.stage}` : h.round}${h.box ? ` · box ${h.box}` : ''}</td><td>${CAT[h.cat] ? CAT[h.cat].short : ''}</td><td>${esc(h.format)}</td><td>${esc(h.prompt.slice(0, 120))}${h.prompt.length > 120 ? '…' : ''}</td><td>${esc(h.answerText)}</td><td>${h.teams.map((t) => `<span class="${h.results[t] && h.results[t].correct ? 'ok' : 'no'}">${t}${h.dp && h.dp[t] ? ' ×2' : ''}: ${h.results[t] && h.results[t].correct ? '✓' : '✗'} ${h.results[t] ? '+' + h.results[t].points : ''}</span>`).join('<br>')}</td></tr>`).join('')}</table>
+      ${R.cancelled.length ? `<h2>Emergency replacements</h2><table><tr><th>Round</th><th>Reason</th><th>Cancelled question</th></tr>${R.cancelled.map((c) => `<tr><td>${c.round}</td><td>${esc(c.reason)}</td><td>${esc(c.prompt.slice(0, 140))}</td></tr>`).join('')}</table>` : ''}
+      <p style="color:#6b7280;margin-top:20px">Scoring: fixed points, no speed bonus, no negative marking, scores reset between rounds. Double Points ${R.doublePoints ? 'enabled (once per team in Rounds 1 and 2)' : 'disabled'}.</p></div>`;
+  };
+  let tab = 'certs';
+  const draw = () => { $('#page').innerHTML = tab === 'certs' ? certs() : report(); document.body.classList.toggle('portrait-print', tab === 'report'); };
+  document.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => { tab = b.dataset.tab; document.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('on', x === b)); draw(); }));
+  draw();
+  $('#print').onclick = () => print();
+  const dl = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); };
+  $('#csv').onclick = () => {
+    const rows = [['n', 'round', 'stage', 'kind', 'category', 'format', 'question', 'correct_answer', 'team', 'team_answer', 'correct', 'points', 'double_points', 'cancelled']];
+    R.history.forEach((h, i) => h.teams.forEach((t) => rows.push([i + 1, h.round, h.stage || '', h.kind, h.cat, h.format, h.prompt, h.answerText, tn(t), (h.teamAnswers || {})[t] || '', h.results[t] && h.results[t].correct ? 'yes' : 'no', h.results[t] ? h.results[t].points : 0, h.dp && h.dp[t] ? 'yes' : 'no', h.cancelled ? 'yes' : 'no'])));
+    dl(`science-quest-report-${R.room}.csv`, rows.map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n'), 'text/csv');
+  };
+  $('#json').onclick = () => dl(`science-quest-report-${R.room}.json`, JSON.stringify(R, null, 1), 'application/json');
+}
+</script>
+</body>
+</html>
